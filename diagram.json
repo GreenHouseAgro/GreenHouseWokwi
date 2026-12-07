@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "author": "GreenHouse Agro",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-bme280", "id": "bme", "top": -160, "left": 260, "attrs": { "temperature": "29", "humidity": "55", "pressure": "1013" } },
+    { "type": "wokwi-photoresistor-sensor", "id": "light", "top": -160, "left": -260, "attrs": { "lux": "500" } },
+    { "type": "wokwi-potentiometer", "id": "co2", "top": -20, "left": -260, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "presence", "top": 180, "left": -240, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay", "top": 280, "left": 170, "attrs": {} },
+    { "type": "wokwi-led", "id": "alertLed", "top": 120, "left": 350, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "alertR", "top": 200, "left": 350, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "irLed", "top": 20, "left": 350, "attrs": { "color": "white" } },
+    { "type": "wokwi-resistor", "id": "irR", "top": 70, "left": 350, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 330, "left": 350, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []],
+
+    ["bme:VCC", "esp:3V3", "red", []],
+    ["bme:GND", "esp:GND.1", "black", []],
+    ["bme:SDA", "esp:D21", "green", []],
+    ["bme:SCL", "esp:D22", "green", []],
+
+    ["light:VCC", "esp:3V3", "red", []],
+    ["light:GND", "esp:GND.1", "black", []],
+    ["light:AO", "esp:D35", "yellow", []],
+
+    ["co2:VCC", "esp:3V3", "red", []],
+    ["co2:GND", "esp:GND.1", "black", []],
+    ["co2:SIG", "esp:D34", "orange", []],
+
+    ["presence:VCC", "esp:3V3", "red", []],
+    ["presence:GND", "esp:GND.1", "black", []],
+    ["presence:OUT", "esp:D27", "blue", []],
+
+    ["relay:VCC", "esp:VIN", "red", []],
+    ["relay:GND", "esp:GND.2", "black", []],
+    ["relay:IN", "esp:D26", "purple", []],
+
+    ["esp:D18", "alertR:1", "red", []],
+    ["alertR:2", "alertLed:A", "red", []],
+    ["alertLed:C", "esp:GND.2", "black", []],
+
+    ["esp:D25", "irR:1", "gray", []],
+    ["irR:2", "irLed:A", "gray", []],
+    ["irLed:C", "esp:GND.2", "black", []],
+
+    ["esp:D19", "buzzer:2", "green", []],
+    ["buzzer:1", "esp:GND.2", "black", []]
+  ],
+  "dependencies": {}
+}
